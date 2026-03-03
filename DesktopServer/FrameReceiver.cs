@@ -28,14 +28,12 @@ namespace DesktopServer
                     {
                         while (client.Connected && IsRunning)
                         {
-                            // 1. Read size
                             byte[] sizeBuffer = new byte[4];
                             int read = await stream.ReadAsync(sizeBuffer, 0, 4);
                             if (read < 4) break;
 
                             int dataSize = BitConverter.ToInt32(sizeBuffer, 0);
 
-                            // 2. Read image bytes
                             byte[] imageBuffer = new byte[dataSize];
                             int offset = 0;
                             while (offset < dataSize)
@@ -45,7 +43,6 @@ namespace DesktopServer
                                 offset += currentRead;
                             }
 
-                            // 3. Convert to Image and send to UI
                             using (MemoryStream ms = new MemoryStream(imageBuffer))
                             {
                                 Image frame = Image.FromStream(ms);
@@ -54,7 +51,7 @@ namespace DesktopServer
                         }
                     }
                 }
-                catch (Exception) { /* Handle disconnection */ }
+                catch (Exception) { }
             }
         }
 

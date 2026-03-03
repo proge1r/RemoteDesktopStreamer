@@ -30,11 +30,9 @@ namespace DesktopClient
                             byte[] screenData = _capturer.GetScreenAsByteArray();
                             byte[] sizeData = BitConverter.GetBytes(screenData.Length);
 
-                            // Send size then image
                             await stream.WriteAsync(sizeData, 0, sizeData.Length);
                             await stream.WriteAsync(screenData, 0, screenData.Length);
 
-                            // Interval between frames (e.g., 100ms for ~10 FPS)
                             await Task.Delay(100);
                         }
                     }

@@ -10,7 +10,6 @@ namespace DesktopClient
     {
         public byte[] GetScreenAsByteArray()
         {
-            // Берем основной экран. Если его нет — выдаем ошибку.
             var primaryScreen = Screen.PrimaryScreen ?? throw new Exception("Primary screen not found");
             Rectangle bounds = primaryScreen.Bounds;
 
@@ -18,13 +17,11 @@ namespace DesktopClient
             {
                 using (Graphics g = Graphics.FromImage(bitmap))
                 {
-                    // Делаем снимок экрана
                     g.CopyFromScreen(Point.Empty, Point.Empty, bounds.Size);
                 }
 
                 using (MemoryStream ms = new MemoryStream())
                 {
-                    // Сжимаем в JPEG (качество по умолчанию)
                     bitmap.Save(ms, ImageFormat.Jpeg);
                     return ms.ToArray();
                 }
